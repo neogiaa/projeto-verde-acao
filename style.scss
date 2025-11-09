@@ -1,0 +1,264 @@
+/* ========= 0. Variáveis e Reset Básico ========= */
+
+// Variáveis (baseadas na imagem)
+$primary-green: #4CAF50;
+$dark-green: #388E3C;
+$light-green-bg: #F4F9F4; // Fundo claro das seções
+$text-color: #333;
+$gray-text: #666;
+$white: #fff;
+$border-color: #ddd;
+
+// Fonte
+$font-family: 'Montserrat', sans-serif;
+
+// Reset Básico (Regra do Box Model)
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: $font-family;
+    color: $text-color;
+    background-color: $white;
+}
+
+// Classe de contêiner principal
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+// Classe de Botão reutilizável
+.btn {
+    display: inline-block; // Permitido!
+    padding: 12px 24px;
+    background-color: $primary-green;
+    color: $white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+}
+
+/* ========= 1. Cabeçalho ========= */
+.header {
+    background-color: $primary-green;
+    padding: 20px 0;
+
+    .header-container {
+        // Truque para layout com inline-block
+        font-size: 0; 
+    }
+
+    .logo {
+        display: inline-block;
+        width: 50%;
+        font-size: 24px; // Resetar o font-size
+        color: $white;
+        font-weight: 700;
+        vertical-align: middle;
+    }
+
+    .main-nav {
+        display: inline-block;
+        width: 50%;
+        font-size: 16px; // Resetar o font-size
+        text-align: right;
+        vertical-align: middle;
+
+        a {
+            display: inline-block;
+            color: $white;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 8px;
+            margin-left: 15px; // Espaçamento entre os links
+        }
+    }
+}
+
+/* ========= 2. Seção Hero ========= */
+.hero {
+    // Usando background para a imagem
+    background-image: url('assets/floresta.png'); // Image 4: Imagem de floresta
+    background-size: cover;
+    background-position: center;
+
+    // Box Model: Padding para dar altura
+    padding: 100px 0;
+    text-align: center;
+    color: $white;
+
+    h1 {
+        font-size: 3.5em;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); // Sombra para legibilidade
+    }
+
+    p {
+        font-size: 1.2em;
+        max-width: 600px;
+        margin: 15px auto 30px auto; // Margin para espaçar e centralizar
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-hero {
+        padding: 15px 30px;
+        font-size: 1.1em;
+    }
+}
+
+/* ========= 3. Seção de Cards ========= */
+.cards-section {
+    padding: 60px 0;
+    background-color: $light-green-bg;
+    text-align: center; // Centraliza os cards (que são inline-block)
+
+    .cards-container {
+        // O "truque" para remover o espaço de 4px do inline-block
+        font-size: 0;
+    }
+
+    .card {
+        display: inline-block;
+        width: 23%; // Menos de 25% para ter espaço
+        margin: 0 1%; // Espaçamento horizontal entre os cards
+        
+        background-color: $white;
+        border: 1px solid $border-color;
+        border-radius: 8px;
+
+        // Resetar o font-size e o alinhamento
+        font-size: 16px;
+        text-align: left;
+        vertical-align: top; // Alinha os cards pelo topo
+
+        img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block; // Remove espaço fantasma da imagem
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+
+        .card-content {
+            // Box Model: Padding para o conteúdo interno
+            padding: 20px;
+            min-height: 190px;
+        }
+
+        h3 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 14px;
+            color: $gray-text;
+            margin-bottom: 20px;
+            // Dando uma altura mínima (com padding-bottom) para alinhar os botões
+            //padding-bottom: 20px; //
+        }
+
+        .btn-card {
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+    }
+}
+
+/* ========= 4. Seção de Formulário ========= */
+.form-section {
+    padding: 60px 0;
+    background-color: $light-green-bg; // Mesmo fundo da seção de cards
+
+    .container {
+        max-width: 600px; // Limitar a largura do formulário
+        text-align: center;
+    }
+
+    h2 {
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: $gray-text;
+        margin-bottom: 30px;
+    }
+
+    form {
+        text-align: left; // Alinhar labels e inputs à esquerda
+
+        label {
+            display: block; // Labels empilhadas
+            font-weight: 700;
+            margin-top: 20px; // Espaço acima de cada label
+            margin-bottom: 8px; // Espaço abaixo de cada label
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select {
+            display: block; // Inputs de bloco
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            font-family: $font-family;
+            border: 1px solid $border-color;
+            border-radius: 5px;
+        }
+
+        .btn-submit {
+            display: block; // Botão em linha própria
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            margin-top: 30px;
+        }
+    }
+}
+
+/* ========= 5. Rodapé ========= */
+.footer {
+    // Padding para dar espaço interno
+    padding: 60px 0 20px 0;
+    
+    // Background (borda)
+    background-color: $white;
+    border-top: 4px solid $primary-green; 
+    
+    text-align: center;
+
+    .avatar {
+        display: inline-block;
+        border-radius: 50%;
+        background-color: $gray-text;
+        border: 4px solid $white; // Borda branca para "recortar"
+        vertical-align: middle;
+    }
+
+    .avatar-large {
+        width: 80px;
+        height: 80px;
+        // O truque com margin (permitida!) para "puxar" o avatar para cima
+        margin-top: -62px; // Puxa o avatar para cima da borda
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+
+    .avatar-small {
+        width: 50px;
+        height: 50px;
+    }
+
+    .copyright {
+        margin-top: 20px; // Espaço acima do texto
+        font-size: 14px;
+        color: $gray-text;
+    }
+}
